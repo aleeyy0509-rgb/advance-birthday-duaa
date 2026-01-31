@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#f3e8ff,#fff1e6,#ffe6f0);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at top,#ffffff90,transparent 60%);
+  pointer-events:none;
+}
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1s ease;
+}
+.scene.active{opacity:1;pointer-events:auto;}
+
+.options{display:flex;gap:20px;margin-top:40px;flex-wrap:wrap;}
+.card{
+  padding:20px 26px;
+  background:#ffffffcc;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 10px 30px #ffb3d9;
+  transition:.4s;
+}
+.card:hover{transform:translateY(-10px) scale(1.05);}
+
+/* intro */
+.intro-text{font-size:2.2rem;color:#7b2cbf;animation:fadeIn 2s ease;}
+
+/* why special */
+.special img{width:180px;margin-bottom:20px;}
+.special p{
+  max-width:520px;
+  background:#ffffffdd;
+  padding:25px;
+  border-radius:20px;
+  font-size:1.2rem;
+  color:#6a1b9a;
+}
+
+/* surprise */
+.balloon-pop{
+  width:120px;height:160px;
+  background:#ffc8dd;
+  border-radius:50% 50% 45% 45%;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+}
+.balloon-pop::after{
+  content:"";
+  position:absolute;
+  bottom:-30px;left:50%;
+  width:2px;height:30px;
+  background:#aaa;
+}
+
+.cake{
+  width:180px;
+  height:120px;
+  background:#ffb703;
+  border-radius:0 0 20px 20px;
+  position:relative;
+  margin-top:30px;
+  display:none;
+}
+.cake::before{
+  content:"";
+  position:absolute;
+  top:-25px;
+  width:100%;
+  height:25px;
+  background:#ffd6a5;
+  border-radius:20px 20px 0 0;
+}
+.knife{
+  width:120px;
+  height:10px;
+  background:#ccc;
+  margin-top:20px;
+  cursor:pointer;
+  display:none;
+}
+.knife::after{
+  content:"";
+  position:absolute;
+  right:-20px;
+  top:-8px;
+  width:20px;
+  height:25px;
+  background:#555;
+}
+
+.cut{animation:cut 1s forwards;}
+
+.surprise-text{
+  margin-top:30px;
+  font-family:'Great Vibes',cursive;
+  font-size:2.3rem;
+  color:#d63384;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+}
+
+/* background effects */
+.balloon{
+  position:absolute;
+  bottom:-120px;
+  width:50px;height:70px;
+  border-radius:50%;
+  animation:float 12s linear infinite;
+  opacity:.7;
+}
+.confetti{
+  position:absolute;
+  top:-10px;
+  width:8px;height:14px;
+  animation:fall 5s linear infinite;
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;}}
+@keyframes float{to{transform:translateY(-120vh) translateX(40px);}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+@keyframes pulse{50%{transform:scale(1.1);}}
+@keyframes cut{to{transform:translateY(20px) rotate(10deg);}}
+</style>
+</head>
+
+<body>
+
+<!-- Scene 1 -->
+<div class="scene active" id="scene1">
+  <div class="intro-text">I made something special for you 💖</div>
+</div>
+
+<!-- Scene 2 -->
+<div class="scene" id="scene2">
+  <h2>Select One 💕</h2>
+  <div class="options">
+    <div class="card" onclick="showScene('scene3')">Open My Letter 💌</div>
+    <div class="card" onclick="showScene('scene4')">Why This Day Is Special 🌸</div>
+    <div class="card" onclick="showScene('scene5')">A Little Surprise 🎁</div>
+  </div>
+</div>
+
+<!-- Scene 3 -->
+<div class="scene" id="scene3">
+  <div style="background:#fff;padding:30px;border-radius:20px;font-family:'Great Vibes',cursive;font-size:1.6rem;color:#7b2cbf;">
+    Advance Happy Birthday Duaa 💖<br><br>
+    This day is special for me because you exist 🌸
+  </div>
+</div>
+
+<!-- Scene 4 -->
+<div class="scene special" id="scene4">
+  <img src="https://i.imgur.com/3ZQ3Z6U.png" alt="cute panda">
+  <p>
+    This day is special because I love you 💕<br><br>
+    It’s special because it’s <b>your birthday, Duaa</b> 🌸
+  </p>
+</div>
+
+<!-- Scene 5 -->
+<div class="scene" id="scene5">
+  <div class="balloon-pop" onclick="popBalloon()"></div>
+  <div class="cake" id="cake"></div>
+  <div class="knife" id="knife" onclick="cutCake()"></div>
+  <div class="surprise-text" id="surpriseText">My khuchi khuchi kuu 😂😂</div>
+</div>
+
+<script>
+setTimeout(()=>{
+  scene1.classList.remove("active");
+  scene2.classList.add("active");
+},3000);
+
+function showScene(id){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function popBalloon(){
+  document.querySelector('.balloon-pop').style.display="none";
+  document.getElementById("cake").style.display="block";
+  document.getElementById("knife").style.display="block";
+}
+
+function cutCake(){
+  document.getElementById("knife").classList.add("cut");
+  document.getElementById("surpriseText").style.opacity=1;
+}
+
+/* background effects */
+const colors=["#e0aaff","#cdb4db","#ffc8dd","#ffd6ff","#bde0fe"];
+for(let i=0;i<10;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"%";
+  b.style.background=colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration=10+Math.random()*6+"s";
+  document.body.appendChild(b);
+}
+for(let i=0;i<40;i++){
+  let c=document.createElement("div");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"%";
+  c.style.background=colors[Math.floor(Math.random()*colors.length)];
+  c.style.animationDuration=3+Math.random()*4+"s";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
